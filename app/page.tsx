@@ -18,13 +18,9 @@ const ingredientIcons: Record<string, JSX.Element> = {
 export default function HomePage() {
   return (
     <main>
-      {/* ═══ HERO — full bleed image ═══ */}
-      <section className="relative min-h-screen flex items-end pb-20 md:pb-28">
-        <div className="absolute inset-0">
-          <Image src={HERO.image} alt="" fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full">
+      {/* ═══ HERO — solid dark ═══ */}
+      <section className="relative min-h-screen flex items-end pb-20 md:pb-28 bg-luma-black">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 w-full">
           <h1 className="font-display text-display-xl text-white whitespace-pre-line">
             {HERO.headline}
           </h1>
@@ -42,10 +38,6 @@ export default function HomePage() {
               {HERO.secondaryCta.label}
             </Link>
           </div>
-        </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2">
-          <span className="font-body text-[10px] tracking-[0.3em] uppercase text-white/30">Scroll</span>
-          <div className="w-px h-10 bg-gradient-to-b from-white/30 to-transparent" />
         </div>
       </section>
 

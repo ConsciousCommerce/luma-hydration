@@ -36,13 +36,9 @@ export const metadata: Metadata = {
 export default function QRPage() {
   return (
     <main>
-      {/* Hero — full bleed (hero is the one exception, it's the impact moment) */}
-      <section className="relative min-h-[85vh] flex items-end pb-16 md:pb-24">
-        <div className="absolute inset-0">
-          <Image src={IMAGES.heroLifestyle} alt="" fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full">
+      {/* Hero — solid dark */}
+      <section className="relative min-h-[85vh] flex items-end pb-16 md:pb-24 bg-luma-black">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 w-full">
           <h1 className="font-display text-display-xl text-white whitespace-pre-line">
             {HERO.headline}
           </h1>
