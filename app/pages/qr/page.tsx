@@ -1,0 +1,207 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import ScrollReveal from '@/components/ScrollReveal'
+import WaitlistForm from '@/components/WaitlistForm'
+import FAQAccordion from '@/components/FAQAccordion'
+import {
+  SITE, META, HERO, BRAND_INTRO, WHY_IT_WORKS,
+  INGREDIENTS, FLAVOURS_SECTION, LIFESTYLE, WAITLIST, IMAGES,
+} from '@/lib/content'
+
+const ingredientIcons: Record<string, JSX.Element> = {
+  shield: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>,
+  zap: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>,
+  droplet: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 2.25c0 0-6.75 8.25-6.75 12.75a6.75 6.75 0 0013.5 0C18.75 10.5 12 2.25 12 2.25z" /></svg>,
+  cube: <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>,
+}
+
+export const metadata: Metadata = {
+  title: META.qr.title,
+  description: META.qr.description,
+  alternates: { canonical: SITE.qrUrl },
+  openGraph: {
+    title: META.qr.ogTitle,
+    description: META.qr.ogDescription,
+    url: SITE.qrUrl,
+    siteName: SITE.name,
+    type: 'website',
+  },
+}
+
+/**
+ * LUMA CAN QR URL LOCK:
+ * The printed can QR code points to: https://lumahydration.com.au/pages/qr
+ * Do NOT delete, rename, or break this route after cans are printed.
+ */
+export default function QRPage() {
+  return (
+    <main>
+      {/* Hero — compact for QR scan context */}
+      <section className="relative min-h-[85vh] flex items-end pb-16 md:pb-24">
+        <div className="absolute inset-0">
+          <Image src={IMAGES.heroLifestyle} alt="LUMA Hydration" fill className="object-cover" priority />
+          <div className="absolute inset-0 bg-black/80" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full">
+          <h1 className="font-display text-display-xl text-white whitespace-pre-line">
+            {HERO.headline}
+          </h1>
+          <p className="font-body text-base md:text-lg text-white/60 mt-5 max-w-md leading-relaxed font-light whitespace-pre-line">
+            {HERO.subheading}
+          </p>
+          <p className="font-display text-lg italic text-white/40 mt-2">{HERO.supportLine}</p>
+          <div className="flex flex-col sm:flex-row gap-3 mt-6">
+            <a href="#waitlist" className="inline-flex items-center justify-center px-8 py-3.5 bg-luma-red text-white font-body text-sm tracking-wide uppercase rounded-full hover:bg-luma-red-dark transition-all">
+              Join the Waitlist
+            </a>
+            <a href="#why-it-works" className="inline-flex items-center justify-center px-8 py-3.5 border border-white/20 text-white font-body text-sm tracking-wide uppercase rounded-full hover:bg-white/10 transition-all">
+              Why it works
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* What is LUMA — quick version */}
+      <section className="py-section bg-luma-cream">
+        <div className="max-w-4xl mx-auto px-6 md:px-10 text-center">
+          <ScrollReveal>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{BRAND_INTRO.label}</span>
+            <h2 className="font-display text-display-lg mt-4 whitespace-pre-line">{BRAND_INTRO.headline}</h2>
+            <p className="font-body text-base md:text-lg text-luma-gray-500 leading-relaxed mt-6 font-light max-w-2xl mx-auto">
+              {BRAND_INTRO.body}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 mt-8">
+              {BRAND_INTRO.pills.map((pill) => (
+                <span key={pill} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-luma-gray-100 font-body text-xs text-luma-gray-600">
+                  <svg className="w-3.5 h-3.5 text-luma-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Why it works */}
+      <section id="why-it-works" className="py-section bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <ScrollReveal>
+              <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{WHY_IT_WORKS.label}</span>
+              <h2 className="font-display text-display-lg mt-4 whitespace-pre-line">{WHY_IT_WORKS.headline}</h2>
+              <p className="font-body text-base text-luma-gray-500 leading-relaxed mt-6 font-light max-w-lg">{WHY_IT_WORKS.body}</p>
+              <div className="mt-10 flex items-end gap-4">
+                <div>
+                  <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-red">Up to</span>
+                  <div className="font-display text-7xl font-bold text-luma-red leading-none mt-1">{WHY_IT_WORKS.stat}</div>
+                  <span className="font-body text-sm text-luma-gray-400 block mt-1">{WHY_IT_WORKS.statLabel}</span>
+                </div>
+                <p className="font-body text-xs text-luma-gray-400 leading-relaxed max-w-[200px] pb-2">{WHY_IT_WORKS.statNote}</p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={1} scale>
+              <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
+                <Image src={WHY_IT_WORKS.image} alt="Iron + Vitamin C" fill className="object-cover" />
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Ingredients */}
+      <section className="py-section bg-luma-cream">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <ScrollReveal className="text-center mb-12">
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{INGREDIENTS.label}</span>
+            <h2 className="font-display text-display-md mt-4 whitespace-pre-line">{INGREDIENTS.headline}</h2>
+          </ScrollReveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {INGREDIENTS.cards.map((card, i) => (
+              <ScrollReveal key={card.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
+                <div className="group h-full p-7 rounded-2xl bg-white border border-luma-gray-100 hover:shadow-lg transition-all duration-500">
+                  <div className="w-12 h-12 rounded-xl bg-luma-cream flex items-center justify-center text-luma-red">
+                    {ingredientIcons[card.icon]}
+                  </div>
+                  <h3 className="font-display text-xl font-medium mt-5">{card.title}</h3>
+                  <p className="font-body text-sm text-luma-gray-500 leading-relaxed mt-2">{card.body}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flavours */}
+      <section className="py-section bg-white">
+        <div className="max-w-5xl mx-auto px-6 md:px-10 text-center">
+          <ScrollReveal>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{FLAVOURS_SECTION.label}</span>
+            <h2 className="font-display text-display-md mt-4 whitespace-pre-line">{FLAVOURS_SECTION.headline}</h2>
+          </ScrollReveal>
+          <ScrollReveal delay={1} scale>
+            <div className="relative rounded-2xl overflow-hidden aspect-video max-w-2xl mx-auto mt-10">
+              <Image src={FLAVOURS_SECTION.image} alt="LUMA flavours" fill className="object-cover" />
+            </div>
+          </ScrollReveal>
+          <div className="grid md:grid-cols-2 gap-6 mt-10 max-w-2xl mx-auto">
+            {FLAVOURS_SECTION.items.map((f, i) => (
+              <ScrollReveal key={f.name} delay={(i + 1) as 1 | 2}>
+                <div className="p-6 rounded-2xl border border-luma-gray-100 text-center" style={{ borderTopWidth: 3, borderTopColor: f.color }}>
+                  <h3 className="font-display text-xl font-medium">{f.name}</h3>
+                  <p className="font-body text-sm text-luma-gray-500 mt-1">{f.tagline}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* When to drink */}
+      <section className="py-section bg-luma-cream">
+        <div className="max-w-5xl mx-auto px-6 md:px-10 text-center">
+          <ScrollReveal>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{LIFESTYLE.label}</span>
+            <h2 className="font-display text-display-sm mt-4 whitespace-pre-line">{LIFESTYLE.headline}</h2>
+          </ScrollReveal>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+            {LIFESTYLE.cards.map((card, i) => (
+              <ScrollReveal key={card.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
+                <div className="p-5 rounded-2xl bg-white border border-luma-gray-100">
+                  <h3 className="font-display text-base font-medium">{card.title}</h3>
+                  <p className="font-body text-xs text-luma-gray-500 mt-2">{card.description}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-section bg-white">
+        <div className="max-w-2xl mx-auto px-6 md:px-10">
+          <ScrollReveal className="text-center mb-12">
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">FAQ</span>
+            <h2 className="font-display text-display-md mt-4">Quick answers for the scan.</h2>
+          </ScrollReveal>
+          <ScrollReveal><FAQAccordion /></ScrollReveal>
+        </div>
+      </section>
+
+      {/* Waitlist */}
+      <section id="waitlist" className="relative py-section overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src={IMAGES.heroDramatic} alt="" fill className="object-cover" />
+          <div className="absolute inset-0 bg-luma-black/90" />
+        </div>
+        <div className="relative max-w-2xl mx-auto px-6 md:px-10 text-center">
+          <ScrollReveal>
+            <h2 className="font-display text-display-lg text-white whitespace-pre-line">{WAITLIST.headline}</h2>
+            <p className="font-body text-base text-white/40 mt-4 max-w-md mx-auto font-light">{WAITLIST.body}</p>
+            <div className="mt-8 max-w-md mx-auto"><WaitlistForm variant="dark" /></div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </main>
+  )
+}
