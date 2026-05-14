@@ -19,14 +19,10 @@ export const metadata: Metadata = {
 export default function FlavoursPage() {
   return (
     <main>
-      {/* Hero — full bleed */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-end pb-20 md:pb-28">
-        <div className="absolute inset-0">
-          <Image src={FLAVOURS_PAGE.hero.image} alt="" fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/65" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full">
-          <span className="font-body text-[11px] tracking-[0.25em] uppercase text-white/50">Flavours</span>
+      {/* Hero — dark, no image */}
+      <section className="bg-luma-black pt-32 pb-20 md:pt-40 md:pb-28">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <span className="font-body text-[11px] tracking-[0.25em] uppercase text-white/40">Flavours</span>
           <h1 className="font-display text-display-xl mt-4 text-white whitespace-pre-line">
             {FLAVOURS_PAGE.hero.headline}
           </h1>
@@ -36,26 +32,21 @@ export default function FlavoursPage() {
         </div>
       </section>
 
+      {/* Image band — visual break */}
+      <section className="relative h-[40vh] md:h-[50vh]">
+        <Image src={FLAVOURS_PAGE.hero.image} alt="LUMA flavours" fill className="object-cover" />
+      </section>
+
       {/* Individual flavours */}
       {FLAVOURS_PAGE.flavours.map((flavour, i) => (
-        <section
-          key={flavour.name}
-          className={`py-section ${i % 2 === 0 ? 'bg-white' : 'bg-luma-cream'}`}
-        >
+        <section key={flavour.name} className={`py-section ${i % 2 === 0 ? 'bg-white' : 'bg-luma-cream'}`}>
           <div className="max-w-4xl mx-auto px-6 md:px-10">
             <ScrollReveal>
-              <div
-                className="p-8 md:p-12 rounded-3xl border"
-                style={{ borderColor: `${flavour.color}20`, backgroundColor: `${flavour.colorLight}30` }}
-              >
+              <div className="p-8 md:p-12 rounded-3xl border" style={{ borderColor: `${flavour.color}20`, backgroundColor: `${flavour.colorLight}30` }}>
                 <div className="w-12 h-1 rounded-full mb-6" style={{ backgroundColor: flavour.color }} />
                 <h2 className="font-display text-display-md">{flavour.name}</h2>
-                <p className="font-display text-xl italic mt-2" style={{ color: flavour.color }}>
-                  {flavour.tagline}
-                </p>
-                <p className="font-body text-base text-luma-gray-500 leading-relaxed mt-6 max-w-lg font-light">
-                  {flavour.description}
-                </p>
+                <p className="font-display text-xl italic mt-2" style={{ color: flavour.color }}>{flavour.tagline}</p>
+                <p className="font-body text-base text-luma-gray-500 leading-relaxed mt-6 max-w-lg font-light">{flavour.description}</p>
                 <div className="mt-8 pt-6 border-t" style={{ borderColor: `${flavour.color}15` }}>
                   <p className="font-body text-xs text-luma-gray-400 uppercase tracking-widest mb-3">What&apos;s inside</p>
                   <p className="font-body text-sm text-luma-gray-500">{FLAVOURS_PAGE.sharedIngredients}</p>
@@ -66,22 +57,17 @@ export default function FlavoursPage() {
         </section>
       ))}
 
-      {/* Full bleed lifestyle band */}
+      {/* Image band — visual break */}
       <section className="relative h-[40vh] md:h-[50vh]">
-        <Image src="/images/made-for-real-life.png" alt="" fill className="object-cover" />
-        <div className="absolute inset-0 bg-black/40" />
+        <Image src="/images/made-for-real-life.png" alt="LUMA lifestyle" fill className="object-cover" />
       </section>
 
       {/* Ingredients */}
       <section className="py-section bg-luma-cream">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <ScrollReveal className="text-center mb-12">
-            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">
-              {INGREDIENTS.label}
-            </span>
-            <h2 className="font-display text-display-md mt-4 whitespace-pre-line">
-              {INGREDIENTS.headline}
-            </h2>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{INGREDIENTS.label}</span>
+            <h2 className="font-display text-display-md mt-4 whitespace-pre-line">{INGREDIENTS.headline}</h2>
           </ScrollReveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
             {INGREDIENTS.cards.map((card, i) => (
@@ -99,23 +85,13 @@ export default function FlavoursPage() {
         </div>
       </section>
 
-      {/* Waitlist — full bleed */}
-      <section className="relative py-section overflow-hidden">
-        <div className="absolute inset-0">
-          <Image src="/images/daily-reset.png" alt="" fill className="object-cover" />
-          <div className="absolute inset-0 bg-black/80" />
-        </div>
-        <div className="relative max-w-2xl mx-auto px-6 md:px-10 text-center">
+      {/* Waitlist */}
+      <section className="py-section bg-luma-black">
+        <div className="max-w-2xl mx-auto px-6 md:px-10 text-center">
           <ScrollReveal>
-            <h2 className="font-display text-display-lg text-white whitespace-pre-line">
-              {WAITLIST.headline}
-            </h2>
-            <p className="font-body text-base text-white/40 mt-4 max-w-md mx-auto font-light">
-              {WAITLIST.body}
-            </p>
-            <div className="mt-8 max-w-md mx-auto">
-              <WaitlistForm variant="dark" />
-            </div>
+            <h2 className="font-display text-display-lg text-white whitespace-pre-line">{WAITLIST.headline}</h2>
+            <p className="font-body text-base text-white/40 mt-4 max-w-md mx-auto font-light">{WAITLIST.body}</p>
+            <div className="mt-8 max-w-md mx-auto"><WaitlistForm variant="dark" /></div>
           </ScrollReveal>
         </div>
       </section>
