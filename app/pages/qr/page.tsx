@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import ScrollReveal from '@/components/ScrollReveal'
 import WaitlistForm from '@/components/WaitlistForm'
 import FAQAccordion from '@/components/FAQAccordion'
@@ -37,11 +36,11 @@ export const metadata: Metadata = {
 export default function QRPage() {
   return (
     <main>
-      {/* Hero — compact for QR scan context */}
+      {/* Hero — full bleed */}
       <section className="relative min-h-[85vh] flex items-end pb-16 md:pb-24">
         <div className="absolute inset-0">
-          <Image src={IMAGES.heroLifestyle} alt="LUMA Hydration" fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-black/80" />
+          <Image src={IMAGES.heroLifestyle} alt="" fill className="object-cover" priority />
+          <div className="absolute inset-0 bg-black/70" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full">
           <h1 className="font-display text-display-xl text-white whitespace-pre-line">
@@ -62,18 +61,22 @@ export default function QRPage() {
         </div>
       </section>
 
-      {/* What is LUMA — quick version */}
-      <section className="py-section bg-luma-cream">
-        <div className="max-w-4xl mx-auto px-6 md:px-10 text-center">
+      {/* What is LUMA — full bleed */}
+      <section className="relative py-section overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src={BRAND_INTRO.image} alt="" fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/75" />
+        </div>
+        <div className="relative max-w-4xl mx-auto px-6 md:px-10 text-center">
           <ScrollReveal>
-            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{BRAND_INTRO.label}</span>
-            <h2 className="font-display text-display-lg mt-4 whitespace-pre-line">{BRAND_INTRO.headline}</h2>
-            <p className="font-body text-base md:text-lg text-luma-gray-500 leading-relaxed mt-6 font-light max-w-2xl mx-auto">
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-white/50">{BRAND_INTRO.label}</span>
+            <h2 className="font-display text-display-lg mt-4 text-white whitespace-pre-line">{BRAND_INTRO.headline}</h2>
+            <p className="font-body text-base md:text-lg text-white/60 leading-relaxed mt-6 font-light max-w-2xl mx-auto">
               {BRAND_INTRO.body}
             </p>
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               {BRAND_INTRO.pills.map((pill) => (
-                <span key={pill} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-luma-gray-100 font-body text-xs text-luma-gray-600">
+                <span key={pill} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 font-body text-xs text-white/80">
                   <svg className="w-3.5 h-3.5 text-luma-red" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                   {pill}
                 </span>
@@ -83,29 +86,26 @@ export default function QRPage() {
         </div>
       </section>
 
-      {/* Why it works */}
-      <section id="why-it-works" className="py-section bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <ScrollReveal>
-              <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{WHY_IT_WORKS.label}</span>
-              <h2 className="font-display text-display-lg mt-4 whitespace-pre-line">{WHY_IT_WORKS.headline}</h2>
-              <p className="font-body text-base text-luma-gray-500 leading-relaxed mt-6 font-light max-w-lg">{WHY_IT_WORKS.body}</p>
-              <div className="mt-10 flex items-end gap-4">
-                <div>
-                  <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-red">Up to</span>
-                  <div className="font-display text-7xl font-bold text-luma-red leading-none mt-1">{WHY_IT_WORKS.stat}</div>
-                  <span className="font-body text-sm text-luma-gray-400 block mt-1">{WHY_IT_WORKS.statLabel}</span>
-                </div>
-                <p className="font-body text-xs text-luma-gray-400 leading-relaxed max-w-[200px] pb-2">{WHY_IT_WORKS.statNote}</p>
+      {/* Why it works — full bleed */}
+      <section id="why-it-works" className="relative min-h-[70vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src={WHY_IT_WORKS.image} alt="" fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/70" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 md:px-10 w-full py-section">
+          <ScrollReveal>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-white/50">{WHY_IT_WORKS.label}</span>
+            <h2 className="font-display text-display-lg mt-4 text-white whitespace-pre-line">{WHY_IT_WORKS.headline}</h2>
+            <p className="font-body text-base text-white/60 leading-relaxed mt-6 font-light max-w-lg">{WHY_IT_WORKS.body}</p>
+            <div className="mt-10 flex items-end gap-4">
+              <div>
+                <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-red">Up to</span>
+                <div className="font-display text-7xl font-bold text-luma-red leading-none mt-1">{WHY_IT_WORKS.stat}</div>
+                <span className="font-body text-sm text-white/40 block mt-1">{WHY_IT_WORKS.statLabel}</span>
               </div>
-            </ScrollReveal>
-            <ScrollReveal delay={1} scale>
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
-                <Image src={WHY_IT_WORKS.image} alt="Iron + Vitamin C" fill className="object-cover" />
-              </div>
-            </ScrollReveal>
-          </div>
+              <p className="font-body text-xs text-white/30 leading-relaxed max-w-[200px] pb-2">{WHY_IT_WORKS.statNote}</p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -132,24 +132,23 @@ export default function QRPage() {
         </div>
       </section>
 
-      {/* Flavours */}
-      <section className="py-section bg-white">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 text-center">
+      {/* Flavours — full bleed */}
+      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <Image src={FLAVOURS_SECTION.image} alt="" fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/65" />
+        </div>
+        <div className="relative max-w-5xl mx-auto px-6 md:px-10 w-full py-section text-center">
           <ScrollReveal>
-            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{FLAVOURS_SECTION.label}</span>
-            <h2 className="font-display text-display-md mt-4 whitespace-pre-line">{FLAVOURS_SECTION.headline}</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={1} scale>
-            <div className="relative rounded-2xl overflow-hidden aspect-video max-w-2xl mx-auto mt-10">
-              <Image src={FLAVOURS_SECTION.image} alt="LUMA flavours" fill className="object-cover" />
-            </div>
+            <span className="font-body text-[11px] tracking-[0.25em] uppercase text-white/50">{FLAVOURS_SECTION.label}</span>
+            <h2 className="font-display text-display-md mt-4 text-white whitespace-pre-line">{FLAVOURS_SECTION.headline}</h2>
           </ScrollReveal>
           <div className="grid md:grid-cols-2 gap-6 mt-10 max-w-2xl mx-auto">
             {FLAVOURS_SECTION.items.map((f, i) => (
               <ScrollReveal key={f.name} delay={(i + 1) as 1 | 2}>
-                <div className="p-6 rounded-2xl border border-luma-gray-100 text-center" style={{ borderTopWidth: 3, borderTopColor: f.color }}>
-                  <h3 className="font-display text-xl font-medium">{f.name}</h3>
-                  <p className="font-body text-sm text-luma-gray-500 mt-1">{f.tagline}</p>
+                <div className="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 text-center" style={{ borderTopWidth: 3, borderTopColor: f.color }}>
+                  <h3 className="font-display text-xl font-medium text-white">{f.name}</h3>
+                  <p className="font-body text-sm text-white/50 mt-1">{f.tagline}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -158,7 +157,7 @@ export default function QRPage() {
       </section>
 
       {/* When to drink */}
-      <section className="py-section bg-luma-cream">
+      <section className="py-section bg-white">
         <div className="max-w-5xl mx-auto px-6 md:px-10 text-center">
           <ScrollReveal>
             <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">{LIFESTYLE.label}</span>
@@ -167,7 +166,7 @@ export default function QRPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
             {LIFESTYLE.cards.map((card, i) => (
               <ScrollReveal key={card.title} delay={(i + 1) as 1 | 2 | 3 | 4}>
-                <div className="p-5 rounded-2xl bg-white border border-luma-gray-100">
+                <div className="p-5 rounded-2xl bg-luma-cream border border-luma-gray-100">
                   <h3 className="font-display text-base font-medium">{card.title}</h3>
                   <p className="font-body text-xs text-luma-gray-500 mt-2">{card.description}</p>
                 </div>
@@ -178,21 +177,21 @@ export default function QRPage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-section bg-white">
+      <section id="faq" className="py-section bg-luma-cream">
         <div className="max-w-2xl mx-auto px-6 md:px-10">
           <ScrollReveal className="text-center mb-12">
             <span className="font-body text-[11px] tracking-[0.25em] uppercase text-luma-gray-400">FAQ</span>
-            <h2 className="font-display text-display-md mt-4">Quick answers for the scan.</h2>
+            <h2 className="font-display text-display-md mt-4">Quick answers.</h2>
           </ScrollReveal>
           <ScrollReveal><FAQAccordion /></ScrollReveal>
         </div>
       </section>
 
-      {/* Waitlist */}
+      {/* Waitlist — full bleed */}
       <section id="waitlist" className="relative py-section overflow-hidden">
         <div className="absolute inset-0">
-          <Image src={IMAGES.heroDramatic} alt="" fill className="object-cover" />
-          <div className="absolute inset-0 bg-luma-black/90" />
+          <Image src="/images/daily-reset.png" alt="" fill className="object-cover" />
+          <div className="absolute inset-0 bg-black/80" />
         </div>
         <div className="relative max-w-2xl mx-auto px-6 md:px-10 text-center">
           <ScrollReveal>
